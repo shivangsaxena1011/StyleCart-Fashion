@@ -731,6 +731,7 @@ body::before {
 }
 
 .hero-search-pill {
+    position: relative;
     display: flex;
     align-items: center;
     background: rgba(18, 19, 24, 0.85);
@@ -739,6 +740,7 @@ body::before {
     padding: 6px 8px 6px 20px;
     max-width: 480px;
     width: 100%;
+    box-sizing: border-box;
     box-shadow: 0 16px 40px rgba(0,0,0,0.5);
     margin-bottom: 28px;
     transition: 0.25s ease;
@@ -2474,7 +2476,7 @@ footer .footer-contact-link:hover {
     }
 
     .hero {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         padding: 30px 5vw 40px;
         gap: 36px;
     }
@@ -2644,8 +2646,18 @@ footer .footer-contact-link:hover {
 
     /* Hero Section Mobile */
     .hero {
+        grid-template-columns: minmax(0, 1fr);
         padding: 24px 4vw 36px;
         gap: 28px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .hero-left-col,
+    .hero-left {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
     }
 
     .hero-title {
@@ -2694,15 +2706,20 @@ footer .footer-contact-link:hover {
 
     .hero-actions {
         display: flex;
+        flex-wrap: wrap;
         gap: 10px;
         width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
     .hero-actions a {
-        flex: 1;
+        flex: 1 1 auto;
+        min-width: 0;
         text-align: center;
         padding: 12px 14px;
         font-size: 0.86rem;
+        box-sizing: border-box;
     }
 
     .hero-cards-wrapper {
@@ -2941,10 +2958,10 @@ footer .footer-contact-link:hover {
     }
 
     .search-suggestions {
-        position: fixed;
-        left: 10px;
-        right: 10px;
-        top: auto;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(100% + 8px);
         max-height: 250px;
     }
 

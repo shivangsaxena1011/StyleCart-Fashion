@@ -5,14 +5,17 @@
 const router = require('express').Router();
 const { getMongoStatus } = require('../config/database');
 const { Order } = require('../models');
-const { verifyToken } = require('../middleware/auth');
+const { verifyToken, optionalAuth } = require('../middleware/auth');
 const { sendSuccess, sendError } = require('../utils/apiResponse');
 const store = require('../data/inMemoryStore');
 
 // POST /
-router.post('/', async (req, res) => {
+router.post('/', optionalAuth, async (req, res) => {
     try {
-        const orderData = req.body;
+        const orderData = { ...req.body };
+        if (req.user && req.user.email && !orderData.email) {
+            orderData.email = req.user.email;
+        }
         orderData.orderId = "ORD-" + Math.random().toString(36).substr(2, 9).toUpperCase();
         
         if (getMongoStatus()) {

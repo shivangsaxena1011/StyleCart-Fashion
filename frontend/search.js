@@ -78,22 +78,9 @@ function performSearch(customQuery = null, customCategory = null) {
     // Render into dedicated Search Results Section
     renderSearchResultsSection(query, category, filtered);
 
-    // Also populate category sections on landing page
-    const sections = ['flashDeals', 'trendingProducts', 'recommendedProducts', 'electronicsProducts', 'luxuryProducts', 'recentProducts'];
-    sections.forEach(sectionId => {
-        const container = document.getElementById(sectionId);
-        if (container) {
-            if (filtered.length > 0) {
-                container.innerHTML = filtered.slice(0, 8).map(p => window.createProductCard(p, sectionId)).join("");
-            } else {
-                container.innerHTML = `
-                    <div class="no-results" style="grid-column:1/-1;text-align:center;padding:40px 20px;">
-                        <span style="font-size:2rem;display:block;margin-bottom:10px;">🔍</span>
-                        <strong>No products found in this section</strong>
-                    </div>
-                `;
-            }
-        }
+    // Hide regular catalog sections while search results are active so sections don't mismatch
+    document.querySelectorAll('main > .product-section:not(#searchResultsSection)').forEach(sec => {
+        sec.style.display = 'none';
     });
 
     if (window.attachTiltCards) window.attachTiltCards();
@@ -198,6 +185,11 @@ function clearSearch() {
         searchSection.style.display = 'none';
         searchSection.innerHTML = '';
     }
+
+    // Restore regular catalog sections
+    document.querySelectorAll('main > .product-section:not(#searchResultsSection)').forEach(sec => {
+        sec.style.display = '';
+    });
 
     // Re-render original products
     if (window.renderAllProducts) {

@@ -169,7 +169,7 @@ router.get('/:id/review-summary', async (req, res) => {
             "Will definitely buy again in other colors!"
         ];
         
-        const summary = await ai.summarizeReviews(mockReviews);
+        const summary = await ai.summarizeReviews(product);
         return sendSuccess(res, { summary });
     } catch (err) {
         return sendError(res, "Failed to generate review summary.", 500);

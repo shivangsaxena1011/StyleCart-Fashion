@@ -44,7 +44,12 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/ai-fashion", aiRoutes);     // Alias for backward compatibility
 app.use("/api/wardrobe", wardrobeRoutes);
 app.use("/api/lookbooks", lookbookRoutes);
-app.use("/api/trends", lookbookRoutes);    // Trends served from lookbooks router
+app.use("/api/trends", (req, res, next) => {
+    if (req.url === "/" || req.url === "") {
+        req.url = "/trends";
+    }
+    lookbookRoutes(req, res, next);
+});    // Trends served from lookbooks router
 
 // Legacy route aliases for backward compatibility
 app.use("/api", aiRoutes);                 // Supports /api/chat, /api/ai-search, /api/compare
